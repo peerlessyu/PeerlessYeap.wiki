@@ -1,0 +1,5 @@
+一: 下载YKCenterSDKExample 项目
+
+二: SDK集成 , 采用eclipse开发工具集成
+  2-1: 把libs所有文件拷贝到自己项目的libs目录中。
+       

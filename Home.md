@@ -1,6 +1,6 @@
 ### 一: 下载YKCenterSDKExample 项目
 
-### 二: SDK集成 , 采用eclipse开发工具集成
+### 二: SDK集成 , 采用AndroidStudio开发工具集成
 - 2-1: 把libs所有文件拷贝到自己项目的libs目录中，把.so文件拷贝到jniLibs/armeabi。
  
 -   2-2：在AndroidManifest.xml项目配置文件中增加以下权限

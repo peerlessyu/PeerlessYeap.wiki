@@ -1,6 +1,6 @@
 ### 一: 下载YKCenterSDKExample 项目
 
-### 二: SDK集成 , 采用AndroidStudio开发工具集成
+### 二: SDK集成 , 采用AnroidStudio开发工具集成
 - 2-1: 把libs所有文件拷贝到自己项目的libs目录中，把.so文件拷贝到jniLibs/armeabi。
  
 -   2-2：在AndroidManifest.xml项目配置文件中增加以下权限
@@ -39,6 +39,37 @@
     YkanSDKManager.init(Context, InitYkanListner);
     //设置Log信息是否打印
     YkanSDKManager.getInstance().setLogger(true);
+    
+    /**
+     * 初始化回调接口
+     */
+    public interface InitYkanListener {
+    /**
+     * 初始化成功标示
+     */
+    int INIT_SUCCESS = 1;
+    /**
+     * 初始化失败标示
+     */
+    int INIT_FAIL = 0;
+
+    /**
+     * 开始初始化
+     */
+    void onInitStart();
+
+    String E_NOT_NETWORK = "没有连接网络";
+
+    String E_OTHER_ERROR_MSG = "其他错误信息：";
+
+    /**
+     * 初始化完成回调函数
+     *
+     * @param status:初始化成功或失败标示
+     * @param errorMsg:初始化错误信息
+     */
+    void onInitFinish(int status, String errorMsg);
+    }
     ```
 
   
@@ -49,6 +80,7 @@
     参数说明
     ctx：上下文
     IdeviceConfigListener：配置是否成功回调接口，具体参考Demo中是使用
+    
     DeviceConfig 类中方法
     1.启动配置入网方法：
 	public void startAirlink(String ssid, String pwd)；
@@ -143,9 +175,9 @@
 - 3-4：与设备通信对应的类
 
     ```
-    DeviceController.java 和监听IdeviceControllerListener
+    DeviceController／IdeviceControllerListener／LearnCodeListener
     
-    DeviceController 构造方法说明
+    DeviceController(设备通信主要的操作类)构造方法说明
     DeviceController(Context ctx,GizWifiDevice device, IDeviceControllerListener listener)
     参数说明
     ctx  :上下文
@@ -183,7 +215,7 @@
 	 
 	3：发送停止学习命令：
 	/**
-	* 停止学习命令
+	* 停止学习命令(学习过程中不要调用，学习成功之后遥控中心自身会关闭学习状态)
 	*/
 	public void learnStop()；
 
@@ -249,7 +281,7 @@
     		c刷新设备列表回调
     		public void discoveredrCb(GizWifiErrorCode result,List<GizWifiDevice> deviceList)
 
-- 3-5 空调数据再封装
+- 3-6 空调数据再封装
 - 
 
 		接口AirEvent，两个实现类AirV1Command（V1版本数据），AirV3Command（V3版本数据）

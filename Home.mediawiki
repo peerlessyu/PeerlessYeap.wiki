@@ -29,46 +29,44 @@
   <!-- yk_key需要向我公司申请 格式为：ykxxxxxx -->
      注意保留前面的yk
 三：开放的接口，具体参数可以查阅Demo代码
-3-1：在调用启动应用的第一个Activity或者 Application 中调用
-// 初始化SDK
-YkanSDKManager.init(Context, InitYkanListner);//
-// 设置Log信息是否打印
-YkanSDKManager.getInstance().setLogger(true);
+  3-1：在调用启动应用的第一个Activity或者 Application 中调用
+  初始化SDK
+  YkanSDKManager.init(Context, InitYkanListner);
+  设置Log信息是否打印
+  YkanSDKManager.getInstance().setLogger(true);
   
-3-2：配置入网：使用DeviceConfig类对象
-public DeviceConfig(Context ctx,IDeviceConfigListener iConfig)
-参数说明
-ctx：上下文
-IdeviceConfigListener：配置是否成功回调接口，具体参考Demo中是使用
-DeviceConfig 类中方法
+  3-2：配置入网：使用DeviceConfig类对象
+  public DeviceConfig(Context ctx,IDeviceConfigListener iConfig)
+  参数说明
+  ctx：上下文
+  IdeviceConfigListener：配置是否成功回调接口，具体参考Demo中是使用
+  DeviceConfig 类中方法
 
-1.启动配置入网方法：
-public void startAirlink(String ssid, String pwd)；
-参数说明：
-ssid ：wifi 设备的ssid
-     pwd ：wifi 密码
+   1.启动配置入网方法：
+   public void startAirlink(String ssid, String pwd)；
+   参数说明：
+   ssid ：wifi 设备的ssid
+   pwd ：wifi 密码
 
-2．回调方法
-public void didSetDeviceOnboarding(GizWifiErrorCode result, String mac, String did, String productKey);
-参数说明
-GizWifiErrorCode：状态对象
-mac：设备mac地址
-did: 设备ID
-productKey:产品Key
+   2．回调方法
+   public void didSetDeviceOnboarding(GizWifiErrorCode result, String mac, String did, String productKey);
+   参数说明
+   GizWifiErrorCode：状态对象
+   mac：设备mac地址
+   did: 设备ID
+   productKey:产品Key
 
-3-3：下载数据
-   所有从云端访问的数据封装在YkanIRInterface接口中
-在访问之前需要设置设备ID
-// 在下载数据之前需要设置设备ID，用哪个设备去下载
-YkanSDKManager.getInstance().setDeviceId(deviceId);
-1：获取设备类型方法
-	
-/**
- * 获取设备类型方法
- *
- * @param mac：设备Mac地址
- * @param listener:http请求回调方法
- */
+   3-3：下载数据
+   所有从云端访问的数据封装在YkanIRInterface接口中在访问之前需要设置设备ID
+   在下载数据之前需要设置设备ID，用哪个设备去下载
+   YkanSDKManager.getInstance().setDeviceId(deviceId);
+   1：获取设备类型方法
+   /**
+   * 获取设备类型方法
+   *
+   * @param mac：设备Mac地址
+   * @param listener:http请求回调方法
+   */
 public void getDeviceType(String mac, YKanHttpListener listener);
  2：获取设备类型下面的所有品牌
 

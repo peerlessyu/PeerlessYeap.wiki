@@ -1,26 +1,23 @@
-一: 下载YKCenterSDKExample 项目
+<b>一: 下载YKCenterSDKExample 项目</b>
 
 二: SDK集成 , 采用eclipse开发工具集成
   2-1: 把libs所有文件拷贝到自己项目的libs目录中，把.so文件拷贝到jniLibs/armeabi。
   2-2：在AndroidManifest.xml项目配置文件中增加以下权限 
- <!-- Required  一些系统要求的权限，如访问网络等 -->
- <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT" />
- <uses-permission android:name="android.permission.WAKE_LOCK" />
- <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
- <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
- <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
- <uses-permission android:name="android.permission.INTERNET" />
- <uses-permission android:name="android.permission.READ_LOGS" />
- <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
- <!-- SDK 使用权限 -->
-  <!-- SDK 使用权限 -->
- <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
- <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
- <uses-permission android:name="android.permission.WRITE_SETTINGS" />
- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
- <!-- 乐鑫配置库中使用的权限（WIFI组播） -->
- <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+	 <!-- Required  一些系统要求的权限，如访问网络等 -->
+	 <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT" />
+	 <uses-permission android:name="android.permission.WAKE_LOCK" />
+	 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+	 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+	 <uses-permission android:name="android.permission.INTERNET" />
+	 <uses-permission android:name="android.permission.READ_LOGS" />
+	 <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+	 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+	 <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
+	 <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+	 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+	 <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
   2-3：修改遥看appkey (遥看公司合作后得到的APPID) 
   <meta-data

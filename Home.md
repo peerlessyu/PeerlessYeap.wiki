@@ -245,64 +245,66 @@
 
 
 - 	3-5: 用户以及遥控中心设备管理DeviceManager（单例模式）
-- 	
+    ```
+    1：用户注册：
+	public void  registerUser(String userName, String password, String code, GizUserAccountType userType)  
+	注：目前只支持GizUserAccountType.GizUserNormal类型注册
 
-		1：用户注册：
-		public void  registerUser(String userName, String password, String code, GizUserAccountType userType)  
-		注：目前只支持GizUserAccountType.GizUserNormal类型注册
+	2：用户登录
+		a.匿名登录
+		public void  userLoginAnonymous()
+		
+		b.正常登录（用注册后的账号登录）
+		public void  userLogin(String userName, String password)
+	
+	3 判断是否需要登录
+	public boolean isneedLogin（）
+	注：返回值为true时则必须调用登录接口，false时则可以为不用调用。
+	
+	4获取遥控中心设备列表
+	public synchronized  List<GizWifiDevice>  getCanUseGizWifiDevice（）
+	
+	5绑定设备
+	public void  bindRemoteDevice (String mac)
+	
+	6解除某个设备的绑定
+	public void  unbindDevice (String did)
+	
+	7回调接口GizWifiCallBack
+		a注册回调
+		public  void  registerUserCb(GizWifiErrorCode result, String uid, String token)
+		
+		b登录回调
+		public  void  userLoginCb(GizWifiErrorCode result, String uid, String token)	
+		
+		c刷新设备列表回调
+		public void discoveredrCb(GizWifiErrorCode result,List<GizWifiDevice> deviceList)
+    ```
 
-		2：用户登录
-    		a.匿名登录
-    		public void  userLoginAnonymous()
-    		
-    		b.正常登录（用注册后的账号登录）
-    		public void  userLogin(String userName, String password)
-		
-		3 判断是否需要登录
-		public boolean isneedLogin（）
-		注：返回值为true时则必须调用登录接口，false时则可以为不用调用。
-		
-		4获取遥控中心设备列表
-		public synchronized  List<GizWifiDevice>  getCanUseGizWifiDevice（）
-		
-		5绑定设备
-		public void  bindRemoteDevice (String mac)
-		
-		6解除某个设备的绑定
-		public void  unbindDevice (String did)
-		
-		7回调接口GizWifiCallBack
-    		a注册回调
-    		public  void  registerUserCb(GizWifiErrorCode result, String uid, String token)
-    		
-    		b登录回调
-    		public  void  userLoginCb(GizWifiErrorCode result, String uid, String token)	
-    		
-    		c刷新设备列表回调
-    		public void discoveredrCb(GizWifiErrorCode result,List<GizWifiDevice> deviceList)
 
 - 3-6 空调数据再封装
-- 
 
-		接口AirEvent，两个实现类AirV1Command（V1版本数据），AirV3Command（V3版本数据）
-		V1只有开关，模式，温度功能
-		V3数据有开关，温度，模式，风量，左右扫风，上下扫风功能
+    ```
+    接口AirEvent，两个实现类AirV1Command（V1版本数据），AirV3Command（V3版本数据）
+	V1只有开关，模式，温度功能
+	V3数据有开关，温度，模式，风量，左右扫风，上下扫风功能
 
-		a 判断当前空调的状态(这里指打开和关闭两种状态)
-		public boolean isOff()
-		注：返回值为true时则表示当前空调为关闭状态，按模式温度等其他按键不起作用，false时则当前空调为打开状态，按模式温度等其他按键起作用。
-		
-		b 判断该模式下温度能否变化（只有制冷制热两种模式状态下才有温度的改变）
-		public boolean modeHasTemp ()
-		注：返回值为true时则按温度键起作用表示当前模式下，false时则按温度键不起作用
-		
-		c获取码的方法
-		public KeyCode getNextValueByCatogery (AirConCatogery catogery)
-		public KeyCode getForwardValueByCatogery(AirConCatogery catogery)
-		注：AirConCatogery为枚举类
-		Power（对应开关键）,Speed（对应风量键）, Mode（对应模式键）
-		Temp（对应温度键）,WindUp（对应上下扫风键）,WindLeft（对应左右扫风键）
-		
-		温度加必须调用getNextValueByCatogery方法
-		温度减必须调用getForwardValueByCatogery方法
-		其他键两个方法都可以调用。
+	a 判断当前空调的状态(这里指打开和关闭两种状态)
+	public boolean isOff()
+	注：返回值为true时则表示当前空调为关闭状态，按模式温度等其他按键不起作用，false时则当前空调为打开状态，按模式温度等其他按键起作用。
+	
+	b 判断该模式下温度能否变化（只有制冷制热两种模式状态下才有温度的改变）
+	public boolean modeHasTemp ()
+	注：返回值为true时则按温度键起作用表示当前模式下，false时则按温度键不起作用
+	
+	c获取码的方法
+	public KeyCode getNextValueByCatogery (AirConCatogery catogery)
+	public KeyCode getForwardValueByCatogery(AirConCatogery catogery)
+	注：AirConCatogery为枚举类
+	Power（对应开关键）,Speed（对应风量键）, Mode（对应模式键）
+	Temp（对应温度键）,WindUp（对应上下扫风键）,WindLeft（对应左右扫风键）
+	
+	温度加必须调用getNextValueByCatogery方法
+	温度减必须调用getForwardValueByCatogery方法
+	其他键两个方法都可以调用。
+    ```
